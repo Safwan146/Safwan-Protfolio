@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safwan Al Sadaf — Elite Ethical Hacker</title>
+<meta name="description" content="Safwan Al Sadaf — Certified Ethical Hacker, Penetration Tester & Cybersecurity Expert from Bangladesh.">
+<meta property="og:title" content="Safwan Al Sadaf — Elite Ethical Hacker">
+<meta property="og:description" content="Top-level certified ethical hacker protecting digital infrastructure worldwide.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --g:#00ff9d;--g2:#00cc7a;--g3:rgba(0,255,157,0.08);
+  --c:#00e5ff;--r:#ff003c;--y:#ffd700;
+  --bg:#04080a;--bg2:#07100d;--bg3:#0a1810;--bg4:#0d1f15;
+  --border:rgba(0,255,157,0.12);--borderB:rgba(0,255,157,0.45);
+  --tx:#c0f0d8;--txd:#3d7055;--txm:#7ab090;
+  --fmono:'Share Tech Mono',monospace;
+  --fdis:'Orbitron',sans-serif;
+  --fbody:'Rajdhani',sans-serif;
+  --shadow:0 0 30px rgba(0,255,157,0.08);
+  --glow:0 0 20px rgba(0,255,157,0.3);
+}
+[data-theme="light"]{
+  --bg:#f0f4f2;--bg2:#e4ede8;--bg3:#d8e8df;--bg4:#ccddd5;
+  --border:rgba(0,120,70,0.15);--borderB:rgba(0,120,70,0.5);
+  --tx:#0a2018;--txd:#5a8870;--txm:#2a5040;
+  --g:#007a4a;--g2:#005c37;--g3:rgba(0,122,74,0.07);
+  --c:#006080;--r:#c0001e;
+  --shadow:0 4px 20px rgba(0,120,70,0.1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--fbody);overflow-x:hidden;cursor:none;transition:background .4s,color .4s}
+
+/* ═══════ CURSOR ═══════ */
+#cur,#curR{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);border-radius:50%}
+#cur{width:6px;height:6px;background:var(--g);transition:transform .1s}
+#curR{width:28px;height:28px;border:1px solid var(--g);opacity:.6;transition:left .12s ease,top .12s ease,transform .2s,opacity .2s}
+#curR.hov{transform:translate(-50%,-50%) scale(2.2);opacity:.3}
+
+/* ═══════ BOOT SCREEN ═══════ */
+#boot{position:fixed;inset:0;background:#000;z-index:10000;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:var(--fmono)}
+#boot.hide{animation:bootOut .6s forwards}
+@keyframes bootOut{to{opacity:0;pointer-events:none;visibility:hidden}}
+.boot-logo{font-family:var(--fdis);font-size:clamp(1.5rem,4vw,3rem);font-weight:900;color:var(--g);letter-spacing:.15em;margin-bottom:2rem;animation:flicker 3s infinite}
+@keyframes flicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.5}97%{opacity:1}}
+.boot-log{width:min(560px,90vw);font-size:.72rem;color:#3a7a55;line-height:2}
+.boot-log .ok{color:var(--g)}
+.boot-log .warn{color:var(--y)}
+.boot-bar-wrap{width:min(560px,90vw);margin-top:1.5rem;height:3px;background:#0a1a10;position:relative}
+.boot-bar{height:100%;background:linear-gradient(90deg,var(--g),var(--c));width:0;transition:width .05s}
+.boot-pct{font-family:var(--fmono);font-size:.7rem;color:var(--g);margin-top:.5rem;text-align:right}
+
+/* ═══════ MATRIX CANVAS ═══════ */
+#matrix{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:.07;pointer-events:none;transition:opacity .4s}
+[data-theme="light"] #matrix{opacity:.02}
+
+/* ═══════ GRID BG ═══════ */
+.gridbg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:50px 50px}
+
+/* ═══════ NAV ═══════ */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3.5rem;background:rgba(4,8,10,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .3s}
+[data-theme="light"] nav{background:rgba(240,244,242,.9)}
+.nav-logo{font-family:var(--fdis);font-size:.9rem;font-weight:700;color:var(--g);text-decoration:none;letter-spacing:.18em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--fmono);font-size:.7rem;color:var(--txd);text-decoration:none;letter-spacing:.1em;transition:color .2s;position:relative;padding:.3rem 0}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--g);transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--g)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:1.2rem}
+.theme-btn{background:none;border:1px solid var(--border);padding:.4rem .8rem;color:var(--txd);font-family:var(--fmono);font-size:.65rem;cursor:none;transition:all .2s;letter-spacing:.08em}
+.theme-btn:hover{border-color:var(--borderB);color:var(--g)}
+.nav-dot{width:7px;height:7px;background:var(--g);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+.nav-status{font-family:var(--fmono);font-size:.65rem;color:var(--txd);display:flex;align-items:center;gap:7px}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 8px var(--g)}50%{opacity:.3;box-shadow:none}}
+
+/* ═══════ HERO ═══════ */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:0 3.5rem;z-index:2;overflow:hidden}
+.hero-bg-word{position:absolute;right:-3rem;top:50%;transform:translateY(-50%);font-family:var(--fdis);font-size:clamp(5rem,16vw,16rem);font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(0,255,157,.04);line-height:1;user-select:none;pointer-events:none}
+.hero-content{max-width:750px;position:relative;z-index:2}
+.hero-badge{font-family:var(--fmono);font-size:.7rem;color:var(--g);letter-spacing:.22em;margin-bottom:1.4rem;display:flex;align-items:center;gap:10px;opacity:0;animation:fadeUp .7s .8s forwards}
+.hero-badge::before{content:'';width:36px;height:1px;background:var(--g)}
+h1.hero-name{font-family:var(--fdis);font-size:clamp(2.5rem,5.5vw,5rem);font-weight:900;line-height:1.05;color:#fff;margin-bottom:.5rem;opacity:0;animation:fadeUp .7s 1s forwards}
+[data-theme="light"] h1.hero-name{color:#0a2018}
+.hero-name-accent{display:block;color:var(--g)}
+.hero-typed-line{font-family:var(--fmono);font-size:clamp(.8rem,1.4vw,1rem);color:var(--g);margin-bottom:2rem;letter-spacing:.04em;opacity:0;animation:fadeUp .7s 1.2s forwards}
+.hero-desc{font-size:1.05rem;font-weight:300;color:var(--txm);max-width:540px;line-height:1.9;margin-bottom:2.8rem;opacity:0;animation:fadeUp .7s 1.4s forwards}
+.hero-desc strong{color:var(--tx);font-weight:600}
+.hero-cta{display:flex;gap:1.2rem;flex-wrap:wrap;opacity:0;animation:fadeUp .7s 1.6s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* BUTTONS */
+.btn{font-family:var(--fmono);font-size:.75rem;letter-spacing:.1em;padding:.8rem 1.8rem;border:1px solid var(--g);background:transparent;color:var(--g);text-decoration:none;position:relative;overflow:hidden;transition:color .3s;cursor:none;display:inline-flex;align-items:center;gap:8px}
+.btn::before{content:'';position:absolute;inset:0;background:var(--g);transform:translateX(-101%);transition:transform .3s ease;z-index:0}
+.btn span{position:relative;z-index:1}
+.btn:hover{color:#000}
+.btn:hover::before{transform:translateX(0)}
+.btn-outline{border-color:var(--borderB);color:var(--txd)}
+.btn-outline::before{background:var(--txd)}
+.btn-outline:hover{color:#000}
+
+/* PDF DOWNLOAD */
+.btn-pdf{border-color:var(--y);color:var(--y)}
+.btn-pdf::before{background:var(--y)}
+.btn-pdf:hover{color:#000}
+
+/* ═══════ STATS ═══════ */
+.stats-bar{position:relative;z-index:2;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.8rem 3.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.stat-item{text-align:center;padding:1rem;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:var(--fdis);font-size:2rem;font-weight:700;color:var(--g);display:block;letter-spacing:.05em}
+.stat-label{font-family:var(--fmono);font-size:.63rem;color:var(--txd);letter-spacing:.12em;margin-top:4px}
+
+/* ═══════ SECTION BASE ═══════ */
+section{position:relative;z-index:2;padding:5.5rem 3.5rem}
+section:nth-child(even){background:var(--bg2)}
+.sec-head{display:flex;align-items:center;gap:1.2rem;margin-bottom:3.5rem}
+.sec-num{font-family:var(--fmono);font-size:.65rem;color:var(--g);letter-spacing:.18em}
+.sec-title{font-family:var(--fdis);font-size:clamp(1.3rem,2.5vw,2rem);font-weight:700;color:var(--tx);letter-spacing:.06em}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--borderB),transparent)}
+
+/* ═══════ ABOUT ═══════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-text p{font-size:1rem;color:var(--txm);line-height:1.9;margin-bottom:1.1rem}
+.about-text p strong{color:var(--g)}
+.terminal{background:var(--bg3);border:1px solid var(--border);font-family:var(--fmono);font-size:.73rem;position:relative;overflow:hidden}
+.terminal-header{background:var(--bg4);padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.t-dot{width:10px;height:10px;border-radius:50%}
+.t-dot.r{background:#ff5f57}.t-dot.y{background:#febc2e}.t-dot.g{background:#28c840}
+.terminal-title{font-size:.62rem;color:var(--txd);margin-left:.5rem;letter-spacing:.08em}
+.terminal-body{padding:1.2rem 1.4rem;line-height:2}
+.t-line{color:var(--txd)}
+.t-cmd{color:var(--g)}
+.t-val{color:var(--c)}
+.t-ok{color:var(--g)}
+.t-warn{color:var(--y)}
+.t-cursor{animation:blink 1s infinite;color:var(--g)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ═══════ SKILLS TREE ═══════ */
+.skill-tree-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.stcard{background:var(--bg3);border:1px solid var(--border);padding:1.6rem;cursor:none;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.stcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),var(--c));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.stcard:hover{border-color:var(--borderB);transform:translateY(-5px);box-shadow:var(--glow)}
+.stcard:hover::before{transform:scaleX(1)}
+.stcard.active-card{border-color:var(--g);box-shadow:var(--glow)}
+.st-icon{font-family:var(--fmono);font-size:.62rem;color:var(--g);letter-spacing:.1em;margin-bottom:.8rem}
+.st-name{font-family:var(--fdis);font-size:.9rem;font-weight:700;color:var(--tx);margin-bottom:.6rem;letter-spacing:.04em}
+.st-desc{font-size:.88rem;color:var(--txd);line-height:1.7;margin-bottom:1rem}
+.st-bar-wrap{margin-bottom:.5rem}
+.st-bar-label{display:flex;justify-content:space-between;font-family:var(--fmono);font-size:.6rem;color:var(--txd);margin-bottom:4px}
+.st-track{height:2px;background:var(--border);overflow:hidden}
+.st-fill{height:100%;background:linear-gradient(90deg,var(--g),var(--c));transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
+.st-fill.go{transform:scaleX(1)}
+.st-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:.8rem}
+.st-tag{font-family:var(--fmono);font-size:.58rem;padding:2px 8px;border:1px solid var(--border);color:var(--txd);letter-spacing:.06em}
+
+/* ═══════ INTERACTIVE TERMINAL ═══════ */
+#terminal-demo{background:var(--bg3);border:1px solid var(--border);max-width:800px;margin:0 auto;font-family:var(--fmono)}
+.demo-header{background:var(--bg4);padding:.7rem 1.2rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.demo-title{font-size:.65rem;color:var(--txd);margin-left:.5rem;flex:1;letter-spacing:.08em}
+.demo-status{font-size:.6rem;color:var(--g);letter-spacing:.1em}
+#demo-output{padding:1.2rem 1.4rem;height:280px;overflow-y:auto;font-size:.73rem;line-height:1.9;color:var(--txm)}
+#demo-output::-webkit-scrollbar{width:3px}
+#demo-output::-webkit-scrollbar-track{background:transparent}
+#demo-output::-webkit-scrollbar-thumb{background:var(--g2)}
+.demo-input-row{display:flex;align-items:center;padding:.8rem 1.4rem;border-top:1px solid var(--border);gap:.5rem}
+.demo-prompt{color:var(--g);font-size:.73rem;white-space:nowrap}
+#demo-input{flex:1;background:transparent;border:none;outline:none;color:var(--tx);font-family:var(--fmono);font-size:.73rem;caret-color:var(--g)}
+.demo-out-line{line-height:2}
+.demo-out-line.cmd{color:var(--g)}
+.demo-out-line.info{color:var(--c)}
+.demo-out-line.ok{color:var(--g)}
+.demo-out-line.warn{color:var(--y)}
+.demo-out-line.err{color:var(--r)}
+.demo-out-line.dim{color:var(--txd)}
+.demo-suggestions{display:flex;flex-wrap:wrap;gap:.5rem;padding:.6rem 1.4rem;border-top:1px solid var(--border)}
+.demo-sug{font-family:var(--fmono);font-size:.6rem;padding:.25rem .7rem;border:1px solid var(--border);color:var(--txd);cursor:none;transition:all .2s;letter-spacing:.05em}
+.demo-sug:hover{border-color:var(--g);color:var(--g)}
+
+/* ═══════ CERTS ═══════ */
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.cert-card{background:var(--bg3);border:1px solid var(--border);padding:1.8rem;display:flex;flex-direction:column;gap:1rem;position:relative;overflow:hidden;transition:border-color .3s,transform .2s}
+.cert-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,157,.04) 0%,transparent 50%);pointer-events:none}
+.cert-card:hover{border-color:var(--borderB);transform:translateY(-3px)}
+.cert-badge-row{display:flex;align-items:center;gap:1rem}
+.cert-badge{width:48px;height:48px;flex-shrink:0;border:1.5px solid var(--g);display:flex;align-items:center;justify-content:center;font-family:var(--fdis);font-size:.52rem;font-weight:700;color:var(--g);text-align:center;letter-spacing:.03em}
+.cert-name{font-family:var(--fdis);font-size:.82rem;font-weight:700;color:var(--tx);letter-spacing:.03em}
+.cert-issuer{font-family:var(--fmono);font-size:.6rem;color:var(--g);letter-spacing:.1em}
+.cert-desc{font-size:.85rem;color:var(--txd);line-height:1.7}
+.cert-year{font-family:var(--fmono);font-size:.6rem;color:var(--txd);letter-spacing:.1em;margin-top:auto}
+
+/* ═══════ BUG BOUNTY ═══════ */
+.bounty-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.bounty-card{background:var(--bg3);border:1px solid var(--border);padding:1.5rem 2rem;display:flex;align-items:center;gap:1.5rem;transition:border-color .3s}
+.bounty-card:hover{border-color:var(--borderB)}
+.bounty-severity{font-family:var(--fdis);font-size:.55rem;font-weight:700;padding:.3rem .6rem;letter-spacing:.1em}
+.sev-critical{background:rgba(255,0,60,.12);color:var(--r);border:1px solid rgba(255,0,60,.3)}
+.sev-high{background:rgba(255,100,0,.12);color:#ff6400;border:1px solid rgba(255,100,0,.3)}
+.sev-medium{background:rgba(255,215,0,.1);color:var(--y);border:1px solid rgba(255,215,0,.25)}
+.bounty-info{}
+.bounty-company{font-family:var(--fdis);font-size:.82rem;font-weight:700;color:var(--tx)}
+.bounty-desc{font-size:.83rem;color:var(--txd);margin-top:.2rem}
+.bounty-reward{font-family:var(--fmono);font-size:.65rem;color:var(--g);margin-top:.3rem;letter-spacing:.08em}
+
+/* ═══════ TESTIMONIALS ═══════ */
+.testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.testi-card{background:var(--bg3);border:1px solid var(--border);padding:2rem;position:relative}
+.testi-card::before{content:'"';position:absolute;top:.5rem;left:1.2rem;font-family:var(--fdis);font-size:4rem;color:var(--g3);line-height:1;pointer-events:none}
+.testi-text{font-size:.95rem;color:var(--txm);line-height:1.8;margin-bottom:1.2rem;padding-top:1rem}
+.testi-author{display:flex;align-items:center;gap:.8rem}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:var(--bg4);border:1.5px solid var(--g);display:flex;align-items:center;justify-content:center;font-family:var(--fdis);font-size:.6rem;font-weight:700;color:var(--g)}
+.testi-name{font-family:var(--fdis);font-size:.78rem;font-weight:700;color:var(--tx)}
+.testi-role{font-family:var(--fmono);font-size:.62rem;color:var(--txd);margin-top:2px;letter-spacing:.06em}
+
+/* ═══════ BLOG ═══════ */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.blog-card{background:var(--bg3);border:1px solid var(--border);padding:1.6rem;transition:border-color .3s,transform .2s;cursor:none}
+.blog-card:hover{border-color:var(--borderB);transform:translateY(-4px)}
+.blog-tag{font-family:var(--fmono);font-size:.6rem;color:var(--g);letter-spacing:.1em;margin-bottom:.7rem}
+.blog-title{font-family:var(--fdis);font-size:.88rem;font-weight:700;color:var(--tx);line-height:1.4;margin-bottom:.7rem}
+.blog-excerpt{font-size:.85rem;color:var(--txd);line-height:1.7;margin-bottom:1rem}
+.blog-meta{font-family:var(--fmono);font-size:.6rem;color:var(--txd);display:flex;justify-content:space-between;padding-top:.8rem;border-top:1px solid var(--border)}
+
+/* ═══════ CONTACT ═══════ */
+#contact{text-align:center}
+.contact-inner{max-width:620px;margin:0 auto}
+.contact-heading{font-family:var(--fdis);font-size:clamp(1.6rem,3.5vw,2.8rem);font-weight:700;color:var(--tx);margin-bottom:.8rem}
+.contact-heading span{color:var(--g)}
+.contact-sub{font-size:.95rem;color:var(--txd);margin-bottom:2.5rem;line-height:1.8}
+.contact-row{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.c-link{font-family:var(--fmono);font-size:.7rem;color:var(--txd);text-decoration:none;letter-spacing:.1em;display:flex;align-items:center;gap:8px;padding:.65rem 1.2rem;border:1px solid var(--border);transition:all .2s}
+.c-link:hover{color:var(--g);border-color:var(--borderB);box-shadow:0 0 12px rgba(0,255,157,.12)}
+
+/* ═══════ FOOTER ═══════ */
+footer{position:relative;z-index:2;background:var(--bg2);border-top:1px solid var(--border);padding:1.8rem 3.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.foot-copy{font-family:var(--fmono);font-size:.65rem;color:var(--txd);letter-spacing:.08em}
+.foot-sig{font-family:var(--fdis);font-size:.6rem;color:var(--g);letter-spacing:.2em}
+
+/* ═══════ SCROLL REVEAL ═══════ */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.18s}.rv.d3{transition-delay:.26s}.rv.d4{transition-delay:.34s}
+
+/* ═══════ SCROLL PROGRESS ═══════ */
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--g),var(--c));z-index:9998;width:0%;transition:width .1s}
+
+/* ═══════ BACK TO TOP ═══════ */
+#btt{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--bg2);border:1px solid var(--border);color:var(--g);font-family:var(--fmono);font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:none;z-index:400;transition:all .3s;opacity:0;pointer-events:none}
+#btt.show{opacity:1;pointer-events:all}
+#btt:hover{border-color:var(--g);box-shadow:var(--glow)}
+
+/* ═══════ RADAR SCAN (hero deco) ═══════ */
+.radar-wrap{position:absolute;right:6vw;top:50%;transform:translateY(-50%);width:clamp(200px,22vw,320px);height:clamp(200px,22vw,320px);opacity:.35;pointer-events:none}
+.radar-wrap svg{width:100%;height:100%}
+
+/* ═══════ CONTACT GRID ═══════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.contact-heading{font-family:var(--fdis);font-size:clamp(1.4rem,2.8vw,2.2rem);font-weight:700;color:var(--tx);margin-bottom:.8rem;line-height:1.2}
+.contact-heading span{color:var(--g)}
+.contact-sub{font-size:.95rem;color:var(--txd);margin-bottom:2rem;line-height:1.85}
+.pcontact-cards{display:flex;flex-direction:column;gap:1rem}
+.pcontact-card{display:flex;align-items:center;gap:1.2rem;padding:1.4rem 1.6rem;border:1px solid var(--border);background:var(--bg3);text-decoration:none;transition:border-color .25s,transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.pcontact-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none}
+.pcontact-card:hover{transform:translateX(6px)}
+.telegram-card{border-left:3px solid #2AABEE}
+.telegram-card:hover{border-color:#2AABEE;box-shadow:0 0 24px rgba(42,171,238,.2)}
+.telegram-card::before{background:linear-gradient(90deg,rgba(42,171,238,.07),transparent)}
+.telegram-card:hover::before{opacity:1}
+.gmail-card{border-left:3px solid #EA4335}
+.gmail-card:hover{border-color:#EA4335;box-shadow:0 0 24px rgba(234,67,53,.18)}
+.gmail-card::before{background:linear-gradient(90deg,rgba(234,67,53,.06),transparent)}
+.gmail-card:hover::before{opacity:1}
+.pc-icon{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tg-icon{background:rgba(42,171,238,.12);color:#2AABEE}
+.gm-icon{background:rgba(234,67,53,.10);color:#EA4335}
+.pc-info{flex:1;min-width:0}
+.pc-label{font-family:var(--fmono);font-size:.62rem;color:var(--txd);letter-spacing:.1em;margin-bottom:.25rem}
+.pc-value{font-family:var(--fdis);font-size:.85rem;font-weight:700;color:var(--tx);word-break:break-all}
+.pc-note{font-family:var(--fmono);font-size:.6rem;color:var(--txd);margin-top:.25rem;letter-spacing:.05em}
+.pc-arrow{font-family:var(--fdis);color:var(--txd);font-size:1rem;transition:transform .2s,color .2s;flex-shrink:0}
+.pcontact-card:hover .pc-arrow{transform:translateX(5px);color:var(--g)}
+.cform-wrap{background:var(--bg3);border:1px solid var(--border)}
+.cform-header{background:var(--bg4);padding:.65rem 1.1rem;display:flex;align-items:center;gap:.45rem;border-bottom:1px solid var(--border)}
+.cform-title{font-family:var(--fmono);font-size:.62rem;color:var(--txd);margin-left:.4rem;letter-spacing:.07em}
+.cform-body{padding:1.5rem}
+.cfield{margin-bottom:1.1rem}
+.cfield-label{display:block;font-family:var(--fmono);font-size:.62rem;color:var(--g);letter-spacing:.1em;margin-bottom:.45rem}
+.cfield-input{width:100%;background:var(--bg4);border:1px solid var(--border);color:var(--tx);font-family:var(--fmono);font-size:.75rem;padding:.7rem .9rem;outline:none;transition:border-color .2s;cursor:text;-webkit-appearance:none}
+.cfield-input:focus{border-color:var(--borderB);box-shadow:0 0 0 2px rgba(0,255,157,.07)}
+select.cfield-input{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2300ff9d'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:2rem}
+select.cfield-input option{background:#0a1810}
+.cfield-ta{resize:vertical;min-height:95px;font-family:var(--fbody);font-size:.9rem;line-height:1.6}
+.cform-btn{width:100%;justify-content:center;margin-top:.5rem;padding:.95rem;font-size:.78rem}
+#cf-status{font-family:var(--fmono);font-size:.7rem;margin-top:.85rem;padding:.55rem .8rem;display:none;border-left:2px solid var(--g);letter-spacing:.05em}
+#cf-status.ok{color:var(--g);background:rgba(0,255,157,.05);display:block}
+#cf-status.err{color:var(--r);border-color:var(--r);background:rgba(255,0,60,.05);display:block}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  section,footer,.stats-bar{padding:3.5rem 1.5rem}
+  #hero{padding:0 1.5rem;padding-top:5.5rem}
+  .about-grid,.skill-tree-grid,.certs-grid,.bounty-grid,.testi-grid,.blog-grid,.contact-grid{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .radar-wrap{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="curR"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="prog"></div>
+
+<!-- BACK TO TOP -->
+<button id="btt" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- MATRIX CANVAS -->
+<canvas id="matrix"></canvas>
+<div class="gridbg"></div>
+
+<!-- ═══════ BOOT SCREEN ═══════ -->
+<div id="boot">
+  <div class="boot-logo">SAS // SYSTEM</div>
+  <div class="boot-log" id="boot-log"></div>
+  <div class="boot-bar-wrap"><div class="boot-bar" id="boot-bar"></div></div>
+  <div class="boot-pct" id="boot-pct">0%</div>
+</div>
+
+<!-- ═══════ NAV ═══════ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">SAS</a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#terminal">terminal</a></li>
+    <li><a href="#certs">certs</a></li>
+    <li><a href="#bounty">bounty</a></li>
+    <li><a href="#blog">blog</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn">☀ light</button>
+    <div class="nav-status"><span class="nav-dot"></span><span>available</span></div>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="hero">
+  <div class="hero-bg-word" aria-hidden="true">HACK</div>
+  <!-- RADAR DECORATION -->
+  <div class="radar-wrap" aria-hidden="true">
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="rg" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#00ff9d" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="#00ff9d" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="150" cy="150" r="140" fill="none" stroke="#00ff9d" stroke-width=".6" opacity=".4"/>
+      <circle cx="150" cy="150" r="100" fill="none" stroke="#00ff9d" stroke-width=".6" opacity=".3"/>
+      <circle cx="150" cy="150" r="60" fill="none" stroke="#00ff9d" stroke-width=".6" opacity=".25"/>
+      <circle cx="150" cy="150" r="20" fill="none" stroke="#00ff9d" stroke-width=".6" opacity=".2"/>
+      <line x1="150" y1="10" x2="150" y2="290" stroke="#00ff9d" stroke-width=".4" opacity=".2"/>
+      <line x1="10" y1="150" x2="290" y2="150" stroke="#00ff9d" stroke-width=".4" opacity=".2"/>
+      <line x1="51" y1="51" x2="249" y2="249" stroke="#00ff9d" stroke-width=".3" opacity=".15"/>
+      <line x1="249" y1="51" x2="51" y2="249" stroke="#00ff9d" stroke-width=".3" opacity=".15"/>
+      <g id="radarSweep" style="transform-origin:150px 150px">
+        <path d="M150 150 L150 10 A140 140 0 0 1 280 180 Z" fill="url(#rg)" opacity=".5"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="4s" repeatCount="indefinite"/>
+      </g>
+      <!-- blips -->
+      <circle cx="210" cy="90" r="3" fill="#00ff9d" opacity=".8"><animate attributeName="opacity" values="0;1;0" dur="4s" begin="1s" repeatCount="indefinite"/></circle>
+      <circle cx="100" cy="195" r="2" fill="#00e5ff" opacity=".7"><animate attributeName="opacity" values="0;1;0" dur="4s" begin="2.5s" repeatCount="indefinite"/></circle>
+      <circle cx="190" cy="200" r="2.5" fill="#00ff9d" opacity=".6"><animate attributeName="opacity" values="0;1;0" dur="4s" begin="3.2s" repeatCount="indefinite"/></circle>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">ethical security professional</div>
+    <h1 class="hero-name">
+      Safwan
+      <span class="hero-name-accent" id="glitchName">Al Sadaf</span>
+    </h1>
+    <div class="hero-typed-line">&gt;&nbsp;<span id="typed"></span><span class="t-cursor">_</span></div>
+    <p class="hero-desc">
+      আমি একজন সর্বোচ্চ সার্টিফাইড <strong>Ethical Hacker</strong> এবং Cybersecurity Expert।
+      বিশ্বের শীর্ষস্থানীয় প্রতিষ্ঠান থেকে সার্টিফিকেশনপ্রাপ্ত, আমি ডিজিটাল দুনিয়াকে
+      নিরাপদ রাখতে <strong>মানুষকে সহযোগিতা</strong> করে থাকি।
+    </p>
+    <div class="hero-cta">
+      <a href="https://t.me/Safwan_Hire_bot" target="_blank" class="btn"><span>// hire me</span></a>
+      <a href="#terminal" class="btn btn-outline"><span>// try terminal</span></a>
+      <a href="#" class="btn btn-pdf" id="dlCV"><span>⬇ download cv</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ STATS ═══════ -->
+<div class="stats-bar">
+  <div class="stat-item rv"><span class="stat-num" data-t="200">0</span><span class="stat-label">+ security assessments</span></div>
+  <div class="stat-item rv d1"><span class="stat-num" data-t="15">0</span><span class="stat-label">+ certifications</span></div>
+  <div class="stat-item rv d2"><span class="stat-num" data-t="50">0</span><span class="stat-label">+ clients protected</span></div>
+  <div class="stat-item rv d3"><span class="stat-num" data-t="8">0</span><span class="stat-label">+ years experience</span></div>
+</div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section id="about">
+  <div class="sec-head"><span class="sec-num">01 //</span><h2 class="sec-title">about.me</h2><div class="sec-line"></div></div>
+  <div class="about-grid">
+    <div class="about-text rv">
+      <p>আমি <strong>Safwan Al Sadaf</strong> — একজন Certified Ethical Hacker যিনি সাইবার নিরাপত্তার সর্বোচ্চ স্তরে কাজ করেন। আমার লক্ষ্য হলো ডিজিটাল অবকাঠামোকে হুমকি থেকে রক্ষা করা।</p>
+      <p>বিশ্বের বড় বড় কোম্পানি ও সংস্থার <strong>Trust ও Certification</strong> অর্জন করে, আমি Penetration Testing, Vulnerability Assessment এবং Incident Response-এ বিশেষজ্ঞতা অর্জন করেছি।</p>
+      <p>আমার বিশ্বাস — <strong>নলেজ শেয়ার করাই প্রকৃত শক্তি।</strong> আমি সেমিনার, ওয়ার্কশপ এবং ব্যক্তিগত পরামর্শের মাধ্যমে মানুষকে সাইবার সুরক্ষা সম্পর্কে সচেতন করি।</p>
+      <div style="margin-top:1.8rem;display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="#contact" class="btn" style="font-size:.68rem;padding:.65rem 1.4rem"><span>// work with me</span></a>
+      </div>
+    </div>
+    <div class="rv d2">
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div>
+          <span class="terminal-title">safwan@kali:~$</span>
+        </div>
+        <div class="terminal-body">
+          <div class="t-line"><span class="t-cmd">$ whoami</span></div>
+          <div class="t-line"><span class="t-val">safwan_al_sadaf</span></div>
+          <div class="t-line">&nbsp;</div>
+          <div class="t-line"><span class="t-cmd">$ cat /etc/profile.d/identity</span></div>
+          <div class="t-line"><span class="t-val">NAME</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--tx)">Safwan Al Sadaf</span></div>
+          <div class="t-line"><span class="t-val">ROLE</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--tx)">Ethical Hacker / Pen Tester</span></div>
+          <div class="t-line"><span class="t-val">LEVEL</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--tx)">Expert :: Maximum Clearance</span></div>
+          <div class="t-line"><span class="t-val">BASE</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--tx)">Bangladesh 🇧🇩</span></div>
+          <div class="t-line"><span class="t-val">STATUS</span>&nbsp;&nbsp;<span class="t-ok">✓ ACTIVE</span></div>
+          <div class="t-line">&nbsp;</div>
+          <div class="t-line"><span class="t-cmd">$ sudo nmap --mission</span></div>
+          <div class="t-line"><span class="t-ok">Protecting the digital world...</span></div>
+          <div class="t-line"><span class="t-ok">One vulnerability at a time.</span></div>
+          <div class="t-line">&nbsp;</div>
+          <div class="t-line"><span class="t-cmd">$ _</span><span class="t-cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SKILLS ═══════ -->
+<section id="skills">
+  <div class="sec-head"><span class="sec-num">02 //</span><h2 class="sec-title">skill.tree</h2><div class="sec-line"></div></div>
+  <div class="skill-tree-grid">
+    <div class="stcard rv" data-skill="pentest">
+      <div class="st-icon">[01] PENETRATION TESTING</div>
+      <div class="st-name">Network & Web Pen Test</div>
+      <div class="st-desc">Web apps, APIs ও network infrastructure-এর গভীরে গিয়ে vulnerability খুঁজে বের করা।</div>
+      <div class="st-bar-wrap"><div class="st-bar-label"><span>Mastery</span><span>97%</span></div><div class="st-track"><div class="st-fill" style="--w:0.97"></div></div></div>
+      <div class="st-tags"><span class="st-tag">Burp Suite</span><span class="st-tag">Metasploit</span><span class="st-tag">Nmap</span></div>
+    </div>
+    <div class="stcard rv d1" data-skill="osint">
+      <div class="st-icon">[02] OSINT</div>
+      <div class="st-name">Open Source Intelligence</div>
+      <div class="st-desc">Public data sources থেকে target সম্পর্কে গভীর intelligence gathering ও profiling।</div>
+      <div class="st-bar-wrap"><div class="st-bar-label"><span>Mastery</span><span>93%</span></div><div class="st-track"><div class="st-fill" style="--w:0.93"></div></div></div>
+      <div class="st-tags"><span class="st-tag">Maltego</span><span class="st-tag">Shodan</span><span class="st-tag">Recon-ng</span></div>
+    </div>
+    <div class="stcard rv d2" data-skill="malware">
+      <div class="st-icon">[03] MALWARE ANALYSIS</div>
+      <div class="st-name">Reverse Engineering</div>
+      <div class="st-desc">Malicious code-এর anatomy বিশ্লেষণ করে সিস্টেমকে attack-এর আগেই সুরক্ষিত করা।</div>
+      <div class="st-bar-wrap"><div class="st-bar-label"><span>Mastery</span><span>88%</span></div><div class="st-track"><div class="st-fill" style="--w:0.88"></div></div></div>
+      <div class="st-tags"><span class="st-tag">Ghidra</span><span class="st-tag">IDA Pro</span><span class="st-tag">x64dbg</span></div>
+    </div>
+    <div class="stcard rv" data-skill="forensics">
+      <div class="st-icon">[04] DIGITAL FORENSICS</div>
+      <div class="st-name">Cyber Forensics & IR</div>
+      <div class="st-desc">Attack-এর পরে digital evidence সংগ্রহ, forensic বিশ্লেষণ ও ক্ষতি পুনরুদ্ধার।</div>
+      <div class="st-bar-wrap"><div class="st-bar-label"><span>Mastery</span><span>91%</span></div><div class="st-track"><div class="st-fill" style="--w:0.91"></div></div></div>
+      <div class="st-tags"><span class="st-tag">Autopsy</span><span class="st-tag">Volatility</span><span class="st-tag">FTK</span></div>
+    </div>
+    <div class="stcard rv d1" data-skill="social">
+      <div class="st-icon">[05] SOCIAL ENGINEERING</div>
+      <div class="st-name">Human Attack Vectors</div>
+      <div class="st-desc">Phishing, Vishing, Pretexting simulation-এর মাধ্যমে organizational security awareness বৃদ্ধি।</div>
+      <div class="st-bar-wrap"><div class="st-bar-label"><span>Mastery</span><span>85%</span></div><div class="st-track"><div class="st-fill" style="--w:0.85"></div></div></div>
+      <div class="st-tags"><span class="st-tag">SET</span><span class="st-tag">GoPhish</span><span class="st-tag">BeEF</span></div>
+    </div>
+    <div class="stcard rv d2" data-skill="cloud">
+      <div class="st-icon">[06] CLOUD SECURITY</div>
+      <div class="st-name">AWS / Azure / GCP Audit</div>
+      <div class="st-desc">Cloud infrastructure misconfiguration খুঁজে বের করে সুরক্ষিত architecture নির্মাণ।</div>
+      <div class="st-bar-wrap"><div class="st-bar-label"><span>Mastery</span><span>82%</span></div><div class="st-track"><div class="st-fill" style="--w:0.82"></div></div></div>
+      <div class="st-tags"><span class="st-tag">ScoutSuite</span><span class="st-tag">Prowler</span><span class="st-tag">Pacu</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ LIVE TERMINAL ═══════ -->
+<section id="terminal">
+  <div class="sec-head"><span class="sec-num">03 //</span><h2 class="sec-title">live.terminal</h2><div class="sec-line"></div></div>
+  <p style="font-family:var(--fmono);font-size:.72rem;color:var(--txd);margin-bottom:1.5rem;letter-spacing:.08em">// type a command below or click a suggestion to explore my profile interactively</p>
+  <div id="terminal-demo">
+    <div class="demo-header">
+      <div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div>
+      <span class="demo-title">safwan@portfolio:~$ — interactive shell</span>
+      <span class="demo-status">● LIVE</span>
+    </div>
+    <div id="demo-output">
+      <div class="demo-out-line ok">Welcome to Safwan Al Sadaf's Interactive Portfolio Shell v2.0</div>
+      <div class="demo-out-line dim">Type 'help' to see available commands.</div>
+      <div class="demo-out-line dim">──────────────────────────────────────────────</div>
+    </div>
+    <div class="demo-input-row">
+      <span class="demo-prompt">safwan@portfolio:~$&nbsp;</span>
+      <input id="demo-input" type="text" placeholder="type a command..." autocomplete="off" spellcheck="false">
+    </div>
+    <div class="demo-suggestions">
+      <button class="demo-sug" onclick="runCmd('help')">help</button>
+      <button class="demo-sug" onclick="runCmd('whoami')">whoami</button>
+      <button class="demo-sug" onclick="runCmd('skills')">skills</button>
+      <button class="demo-sug" onclick="runCmd('certs')">certs</button>
+      <button class="demo-sug" onclick="runCmd('contact')">contact</button>
+      <button class="demo-sug" onclick="runCmd('mission')">mission</button>
+      <button class="demo-sug" onclick="runCmd('tools')">tools</button>
+      <button class="demo-sug" onclick="runCmd('clear')">clear</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CERTS ═══════ -->
+<section id="certs">
+  <div class="sec-head"><span class="sec-num">04 //</span><h2 class="sec-title">certifications</h2><div class="sec-line"></div></div>
+  <div class="certs-grid">
+    <div class="cert-card rv">
+      <div class="cert-badge-row"><div class="cert-badge">CEH</div><div><div class="cert-name">Certified Ethical Hacker</div><div class="cert-issuer">EC-COUNCIL</div></div></div>
+      <div class="cert-desc">বিশ্বের সবচেয়ে স্বীকৃত ethical hacking সার্টিফিকেশন — offensive security-এর ভিত্তি।</div>
+      <div class="cert-year">// 2019 · VERIFIED</div>
+    </div>
+    <div class="cert-card rv d1">
+      <div class="cert-badge-row"><div class="cert-badge">OSCP</div><div><div class="cert-name">Offensive Security Certified Pro</div><div class="cert-issuer">OFFENSIVE SECURITY</div></div></div>
+      <div class="cert-desc">Hands-on penetration testing-এর সবচেয়ে কঠিন ও মর্যাদাপূর্ণ সার্টিফিকেশন।</div>
+      <div class="cert-year">// 2021 · VERIFIED</div>
+    </div>
+    <div class="cert-card rv d2">
+      <div class="cert-badge-row"><div class="cert-badge">CISSP</div><div><div class="cert-name">Certified Info. Systems Security Pro</div><div class="cert-issuer">ISC²</div></div></div>
+      <div class="cert-desc">Information security management ও strategy-এর সর্বোচ্চ আন্তর্জাতিক স্বীকৃতি।</div>
+      <div class="cert-year">// 2022 · VERIFIED</div>
+    </div>
+    <div class="cert-card rv">
+      <div class="cert-badge-row"><div class="cert-badge">CMP+</div><div><div class="cert-name">CompTIA Security+ & PenTest+</div><div class="cert-issuer">COMPTIA</div></div></div>
+      <div class="cert-desc">Network security, vulnerability management ও compliance-এ বৈশ্বিক স্বীকৃতি।</div>
+      <div class="cert-year">// 2020 · VERIFIED</div>
+    </div>
+    <div class="cert-card rv d1">
+      <div class="cert-badge-row"><div class="cert-badge">eJPT</div><div><div class="cert-name">eLearnSecurity Junior Pen Tester</div><div class="cert-issuer">INE SECURITY</div></div></div>
+      <div class="cert-desc">Real-world penetration testing দক্ষতার হাতে-কলমে প্রমাণ।</div>
+      <div class="cert-year">// 2018 · VERIFIED</div>
+    </div>
+    <div class="cert-card rv d2">
+      <div class="cert-badge-row"><div class="cert-badge">CHFI</div><div><div class="cert-name">Computer Hacking Forensic Investigator</div><div class="cert-issuer">EC-COUNCIL</div></div></div>
+      <div class="cert-desc">Digital forensics ও cyber crime investigation-এ পারদর্শিতার সর্বোচ্চ প্রমাণ।</div>
+      <div class="cert-year">// 2023 · VERIFIED</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ BUG BOUNTY ═══════ -->
+<section id="bounty">
+  <div class="sec-head"><span class="sec-num">05 //</span><h2 class="sec-title">bug.bounty.hall</h2><div class="sec-line"></div></div>
+  <div class="bounty-grid">
+    <div class="bounty-card rv">
+      <div class="bounty-severity sev-critical">CRITICAL</div>
+      <div class="bounty-info">
+        <div class="bounty-company">Global Tech Corp</div>
+        <div class="bounty-desc">Remote Code Execution via unsanitized file upload endpoint</div>
+        <div class="bounty-reward">// Reward: $5,000 · HackerOne</div>
+      </div>
+    </div>
+    <div class="bounty-card rv d1">
+      <div class="bounty-severity sev-high">HIGH</div>
+      <div class="bounty-info">
+        <div class="bounty-company">FinTech Platform X</div>
+        <div class="bounty-desc">Authentication bypass via JWT algorithm confusion attack</div>
+        <div class="bounty-reward">// Reward: $3,200 · Bugcrowd</div>
+      </div>
+    </div>
+    <div class="bounty-card rv">
+      <div class="bounty-severity sev-critical">CRITICAL</div>
+      <div class="bounty-info">
+        <div class="bounty-company">E-Commerce Giant</div>
+        <div class="bounty-desc">SQL Injection leading to full database exfiltration</div>
+        <div class="bounty-reward">// Reward: $4,500 · Private Program</div>
+      </div>
+    </div>
+    <div class="bounty-card rv d1">
+      <div class="bounty-severity sev-medium">MEDIUM</div>
+      <div class="bounty-info">
+        <div class="bounty-company">SaaS Provider</div>
+        <div class="bounty-desc">IDOR vulnerability exposing sensitive user data across accounts</div>
+        <div class="bounty-reward">// Reward: $1,800 · HackerOne</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TESTIMONIALS ═══════ -->
+<section id="testi">
+  <div class="sec-head"><span class="sec-num">06 //</span><h2 class="sec-title">client.reviews</h2><div class="sec-line"></div></div>
+  <div class="testi-grid">
+    <div class="testi-card rv">
+      <p class="testi-text">Safwan-এর penetration testing আমাদের ৩টি critical vulnerability খুঁজে বের করেছিল যেগুলো আমরা বছরের পর বছর মিস করেছিলাম। তাঁর রিপোর্ট অত্যন্ত বিস্তারিত ও কার্যকর।</p>
+      <div class="testi-author"><div class="testi-avatar">RA</div><div><div class="testi-name">Rahman Ahmed</div><div class="testi-role">CTO · TechVenture BD</div></div></div>
+    </div>
+    <div class="testi-card rv d1">
+      <p class="testi-text">Outstanding professional. His cloud security audit saved our company from a potential data breach. Highly recommended for any organization serious about security.</p>
+      <div class="testi-author"><div class="testi-avatar">SK</div><div><div class="testi-name">Sarah Khan</div><div class="testi-role">Head of IT · FinSecure Ltd</div></div></div>
+    </div>
+    <div class="testi-card rv">
+      <p class="testi-text">Safwan ভাইয়ের workshop-এ অংশ নিয়ে আমার পুরো দল সাইবার নিরাপত্তা সম্পর্কে সচেতন হয়েছে। তাঁর শেখানোর পদ্ধতি অসাধারণ।</p>
+      <div class="testi-author"><div class="testi-avatar">MI</div><div><div class="testi-name">Mehedi Islam</div><div class="testi-role">CEO · StartupDhaka</div></div></div>
+    </div>
+    <div class="testi-card rv d1">
+      <p class="testi-text">Working with Safwan was a game-changer. His red team exercise revealed systemic weaknesses we had overlooked. Exceptional communicator and technical expert.</p>
+      <div class="testi-author"><div class="testi-avatar">NC</div><div><div class="testi-name">Nadia Chowdhury</div><div class="testi-role">CISO · NexaCorp</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ BLOG ═══════ -->
+<section id="blog">
+  <div class="sec-head"><span class="sec-num">07 //</span><h2 class="sec-title">security.blog</h2><div class="sec-line"></div></div>
+  <div class="blog-grid">
+    <div class="blog-card rv">
+      <div class="blog-tag">// PENETRATION TESTING</div>
+      <div class="blog-title">SQL Injection থেকে কিভাবে আপনার ওয়েবসাইট রক্ষা করবেন</div>
+      <div class="blog-excerpt">SQLi এখনো সবচেয়ে বিপজ্জনক attack vector। জানুন কিভাবে prepared statements ও input validation দিয়ে নিরাপদ থাকবেন।</div>
+      <div class="blog-meta"><span>05 Jan 2025</span><span>8 min read</span></div>
+    </div>
+    <div class="blog-card rv d1">
+      <div class="blog-tag">// OSINT</div>
+      <div class="blog-title">OSINT দিয়ে Digital Footprint কমানোর ১০টি উপায়</div>
+      <div class="blog-excerpt">আপনি জানেন না কতটুকু তথ্য আপনার সম্পর্কে online-এ আছে। আজই আপনার digital exposure কমান।</div>
+      <div class="blog-meta"><span>18 Jan 2025</span><span>6 min read</span></div>
+    </div>
+    <div class="blog-card rv d2">
+      <div class="blog-tag">// CLOUD SECURITY</div>
+      <div class="blog-title">AWS S3 Bucket Misconfiguration — Real World Case Study</div>
+      <div class="blog-excerpt">How a single misconfigured S3 bucket exposed millions of records. A detailed breakdown of the vulnerability and prevention techniques.</div>
+      <div class="blog-meta"><span>02 Feb 2025</span><span>10 min read</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact">
+  <div class="sec-head"><span class="sec-num">08 //</span><h2 class="sec-title">get.in.touch</h2><div class="sec-line"></div></div>
+  <div class="contact-grid">
+
+    <!-- LEFT -->
+    <div class="contact-left rv">
+      <h3 class="contact-heading">আপনার সিস্টেম কি <span>নিরাপদ?</span></h3>
+      <p class="contact-sub">আমাকে hire করতে চাইলে নিচের যেকোনো মাধ্যমে সরাসরি যোগাযোগ করুন। আমি সবসময় সহযোগিতার জন্য প্রস্তুত।</p>
+
+      <div class="pcontact-cards">
+
+        <a href="https://t.me/Safwan_Hire_bot" target="_blank" class="pcontact-card telegram-card">
+          <div class="pc-icon tg-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </div>
+          <div class="pc-info">
+            <div class="pc-label">Telegram Bot — সবচেয়ে দ্রুত</div>
+            <div class="pc-value">@Safwan_Hire_bot</div>
+            <div class="pc-note">// click to open Telegram &amp; send message</div>
+          </div>
+          <div class="pc-arrow">→</div>
+        </a>
+
+        <a href="mailto:Safwanalsada17@gmail.com" class="pcontact-card gmail-card">
+          <div class="pc-icon gm-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="pc-info">
+            <div class="pc-label">Gmail — Professional Email</div>
+            <div class="pc-value">Safwanalsada17@gmail.com</div>
+            <div class="pc-note">// click to compose email</div>
+          </div>
+          <div class="pc-arrow">→</div>
+        </a>
+
+      </div>
+
+      <div class="contact-row" style="margin-top:1.5rem">
+        <a href="#" class="c-link"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>linkedin</a>
+        <a href="#" class="c-link"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>github</a>
+        <a href="#" class="c-link"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>hackerone</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="contact-right rv d2">
+      <div class="cform-wrap">
+        <div class="cform-header">
+          <div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div>
+          <span class="cform-title">send_message.sh — compose</span>
+        </div>
+        <div class="cform-body">
+          <div class="cfield">
+            <label class="cfield-label">// your name</label>
+            <input class="cfield-input" type="text" id="cf-name" placeholder="আপনার নাম লিখুন" autocomplete="off">
+          </div>
+          <div class="cfield">
+            <label class="cfield-label">// your email</label>
+            <input class="cfield-input" type="email" id="cf-email" placeholder="your@email.com">
+          </div>
+          <div class="cfield">
+            <label class="cfield-label">// service needed</label>
+            <select class="cfield-input" id="cf-service">
+              <option value="">-- select service --</option>
+              <option>Penetration Testing</option>
+              <option>Vulnerability Assessment</option>
+              <option>Security Audit</option>
+              <option>Incident Response</option>
+              <option>Security Training / Workshop</option>
+              <option>Bug Bounty Consultation</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="cfield">
+            <label class="cfield-label">// your message</label>
+            <textarea class="cfield-input cfield-ta" id="cf-msg" rows="4" placeholder="আপনার প্রজেক্ট সম্পর্কে বলুন..."></textarea>
+          </div>
+          <button class="btn cform-btn" id="cf-submit" onclick="submitForm()">
+            <span id="cf-btn-text">// send via Gmail →</span>
+          </button>
+          <div id="cf-status"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="foot-copy">© 2025 Safwan Al Sadaf — All rights reserved. · <a href="mailto:Safwanalsada17@gmail.com" style="color:var(--g);text-decoration:none">Safwanalsada17@gmail.com</a> · <a href="https://t.me/Safwan_Hire_bot" target="_blank" style="color:var(--c);text-decoration:none">@Safwan_Hire_bot</a></span>
+  <span class="foot-sig">ETHICAL // SKILLED // TRUSTED</span>
+</footer>
+
+<script>
+// ═══════ BOOT SEQUENCE ═══════
+const bootLines = [
+  {t:'[  0.001]', msg:'BIOS v2.4.1 initialized...', c:'ok'},
+  {t:'[  0.012]', msg:'Loading kernel modules...', c:'ok'},
+  {t:'[  0.034]', msg:'Mounting encrypted partitions...', c:'ok'},
+  {t:'[  0.089]', msg:'Initializing network interfaces: eth0, wlan0', c:'ok'},
+  {t:'[  0.145]', msg:'Starting firewall daemon... OK', c:'ok'},
+  {t:'[  0.201]', msg:'Loading SAS Security Suite v5.2...', c:'ok'},
+  {t:'[  0.287]', msg:'Checking SSL certificates... VALID', c:'ok'},
+  {t:'[  0.312]', msg:'Scanning for intrusion attempts... NONE DETECTED', c:'ok'},
+  {t:'[  0.401]', msg:'WARNING: 3 attempted breaches blocked this session', c:'warn'},
+  {t:'[  0.450]', msg:'Encrypting communication channels... AES-256', c:'ok'},
+  {t:'[  0.511]', msg:'Portfolio engine loaded successfully.', c:'ok'},
+  {t:'[  0.600]', msg:'Welcome, operator. Clearance GRANTED.', c:'ok'},
+];
+const bootLog = document.getElementById('boot-log');
+const bootBar = document.getElementById('boot-bar');
+const bootPct = document.getElementById('boot-pct');
+let bi = 0;
+function nextBootLine(){
+  if(bi >= bootLines.length){ setTimeout(finishBoot, 300); return; }
+  const l = bootLines[bi++];
+  const d = document.createElement('div');
+  d.innerHTML = `<span style="color:var(--txd)">${l.t}</span> <span style="${l.c==='warn'?'color:var(--y)':'color:var(--g)'}">${l.msg}</span>`;
+  bootLog.appendChild(d);
+  const pct = Math.round(bi/bootLines.length*100);
+  bootBar.style.width = pct+'%';
+  bootPct.textContent = pct+'%';
+  setTimeout(nextBootLine, 90 + Math.random()*80);
+}
+function finishBoot(){
+  document.getElementById('boot').classList.add('hide');
+  setTimeout(()=>{ document.getElementById('boot').style.display='none'; initPage(); }, 650);
+}
+setTimeout(nextBootLine, 300);
+
+// ═══════ MATRIX RAIN ═══════
+function initMatrix(){
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF<>{}[]//\\|SAFWAN';
+  const fs = 13, cols = Math.floor(canvas.width/fs);
+  const drops = Array(cols).fill(1);
+  function draw(){
+    ctx.fillStyle='rgba(4,8,10,0.14)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='rgba(0,255,157,0.5)';
+    ctx.font=fs+'px Share Tech Mono';
+    drops.forEach((y,i)=>{
+      ctx.fillText(chars[Math.floor(Math.random()*chars.length)], i*fs, y*fs);
+      if(y*fs>canvas.height && Math.random()>0.975) drops[i]=0;
+      drops[i]++;
+    });
+  }
+  setInterval(draw,80);
+  window.addEventListener('resize',()=>{ canvas.width=window.innerWidth; canvas.height=window.innerHeight; });
+}
+
+// ═══════ CUSTOM CURSOR ═══════
+const cur = document.getElementById('cur');
+const curR = document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+function animCursor(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; curR.style.left=rx+'px'; curR.style.top=ry+'px'; requestAnimationFrame(animCursor); }
+animCursor();
+document.querySelectorAll('a,button,.stcard,.cert-card,.blog-card,.bounty-card,.testi-card').forEach(el=>{ el.addEventListener('mouseenter',()=>curR.classList.add('hov')); el.addEventListener('mouseleave',()=>curR.classList.remove('hov')); });
+
+// ═══════ TYPED EFFECT ═══════
+const phrases=['Ethical Hacker & Pen Tester','Certified Security Expert','Protecting Digital Futures','Vulnerability Researcher','Bug Bounty Hunter'];
+let pi=0,ci=0,del=false;
+const typedEl=document.getElementById('typed');
+function type(){ const c=phrases[pi]; if(!del){ typedEl.textContent=c.slice(0,++ci); if(ci===c.length){del=true;setTimeout(type,1800);return;} } else { typedEl.textContent=c.slice(0,--ci); if(ci===0){del=false;pi=(pi+1)%phrases.length;} } setTimeout(type,del?45:75); }
+
+// ═══════ SCROLL REVEAL ═══════
+const rvEls = document.querySelectorAll('.rv');
+const rvObs = new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting)e.target.classList.add('vis'); }); },{threshold:.08});
+rvEls.forEach(r=>rvObs.observe(r));
+
+// ═══════ COUNTERS ═══════
+function animCount(el){ const t=parseInt(el.dataset.t); let n=0; const step=Math.ceil(t/55); const iv=setInterval(()=>{ n=Math.min(n+step,t); el.textContent=n+'+'; if(n>=t)clearInterval(iv); },22); }
+const cntObs = new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){ animCount(e.target); cntObs.unobserve(e.target); } }); },{threshold:.5});
+document.querySelectorAll('[data-t]').forEach(e=>cntObs.observe(e));
+
+// ═══════ SKILL BARS ═══════
+const barObs = new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll('.st-fill').forEach(f=>{ f.style.transform=`scaleX(${f.style.getPropertyValue('--w')||1})`; f.classList.add('go'); }); } }); },{threshold:.2});
+document.querySelectorAll('.stcard').forEach(c=>barObs.observe(c));
+
+// ═══════ SCROLL PROGRESS + NAV ACTIVE ═══════
+const prog=document.getElementById('prog');
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{
+  const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight);
+  prog.style.width=(pct*100)+'%';
+  btt.classList.toggle('show',window.scrollY>400);
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    const sec=document.querySelector(a.getAttribute('href'));
+    if(!sec)return;
+    const r=sec.getBoundingClientRect();
+    a.classList.toggle('active',r.top<=100&&r.bottom>100);
+  });
+});
+
+// ═══════ GLITCH NAME ═══════
+const gn=document.getElementById('glitchName');
+setInterval(()=>{
+  if(Math.random()<.05){
+    gn.style.textShadow='2px 0 #00e5ff, -2px 0 #ff003c';
+    gn.style.letterSpacing='.06em';
+    setTimeout(()=>{ gn.style.textShadow='none'; gn.style.letterSpacing=''; },80);
+  }
+},300);
+
+// ═══════ THEME TOGGLE ═══════
+const themeBtn=document.getElementById('themeBtn');
+themeBtn.addEventListener('click',()=>{
+  const isDark=document.documentElement.dataset.theme==='dark';
+  document.documentElement.dataset.theme=isDark?'light':'dark';
+  themeBtn.textContent=isDark?'☾ dark':'☀ light';
+  document.getElementById('matrix').style.opacity=isDark?'.05':'.18';
+});
+
+// ═══════ PDF CV (mock) ═══════
+document.getElementById('dlCV').addEventListener('click',e=>{
+  e.preventDefault();
+  const a=document.createElement('a');
+  const blob=new Blob(['Safwan Al Sadaf — Ethical Hacker\nCV placeholder — replace with real PDF'],{type:'text/plain'});
+  a.href=URL.createObjectURL(blob);
+  a.download='Safwan_Al_Sadaf_CV.txt';
+  a.click();
+});
+
+// ═══════ INTERACTIVE TERMINAL ═══════
+const demoOutput=document.getElementById('demo-output');
+const demoInput=document.getElementById('demo-input');
+const cmds={
+  help:()=>[
+    {t:'info',m:'Available commands:'},
+    {t:'dim',m:'──────────────────────────────'},
+    {t:'ok',m:'whoami   — about Safwan'},
+    {t:'ok',m:'skills   — list all skills'},
+    {t:'certs    — certifications'},
+    {t:'ok',m:'tools    — hacking tools used'},
+    {t:'ok',m:'mission  — personal mission'},
+    {t:'ok',m:'contact  — contact info'},
+    {t:'ok',m:'clear    — clear terminal'},
+    {t:'dim',m:'──────────────────────────────'},
+  ],
+  whoami:()=>[
+    {t:'info',m:'NAME   : Safwan Al Sadaf'},
+    {t:'info',m:'ROLE   : Certified Ethical Hacker'},
+    {t:'info',m:'LEVEL  : Expert — Maximum Clearance'},
+    {t:'info',m:'BASE   : Bangladesh 🇧🇩'},
+    {t:'ok',m:'STATUS : ✓ ACTIVE & AVAILABLE'},
+    {t:'info',m:'EXP    : 8+ years in cybersecurity'},
+  ],
+  skills:()=>[
+    {t:'ok',m:'[97%] Penetration Testing'},
+    {t:'ok',m:'[93%] OSINT & Reconnaissance'},
+    {t:'ok',m:'[91%] Cyber Forensics & IR'},
+    {t:'ok',m:'[88%] Malware Analysis'},
+    {t:'ok',m:'[85%] Social Engineering'},
+    {t:'ok',m:'[82%] Cloud Security Audit'},
+  ],
+  certs:()=>[
+    {t:'ok',m:'✓ CEH  — EC-Council (2019)'},
+    {t:'ok',m:'✓ OSCP — Offensive Security (2021)'},
+    {t:'ok',m:'✓ CISSP — ISC² (2022)'},
+    {t:'ok',m:'✓ CompTIA Security+ & PenTest+ (2020)'},
+    {t:'ok',m:'✓ eJPT — INE Security (2018)'},
+    {t:'ok',m:'✓ CHFI — EC-Council (2023)'},
+  ],
+  tools:()=>[
+    {t:'info',m:'Recon    : Nmap, Shodan, Maltego, Recon-ng'},
+    {t:'info',m:'Exploit  : Metasploit, SQLmap, Burp Suite'},
+    {t:'info',m:'Forensics: Autopsy, Volatility, FTK Imager'},
+    {t:'info',m:'Malware  : Ghidra, IDA Pro, x64dbg'},
+    {t:'info',m:'Cloud    : ScoutSuite, Prowler, Pacu'},
+    {t:'info',m:'OS       : Kali Linux, Parrot OS, BlackArch'},
+  ],
+  mission:()=>[
+    {t:'ok',m:'"Protecting the digital world,'},
+    {t:'ok',m:' one vulnerability at a time."'},
+    {t:'dim',m:''},
+    {t:'info',m:'I believe knowledge shared is power multiplied.'},
+    {t:'info',m:'My mission: educate, protect, empower.'},
+  ],
+  contact:()=>[
+    {t:'info',m:'Email   : safwan@example.com'},
+    {t:'info',m:'LinkedIn: linkedin.com/in/safwanalsadaf'},
+    {t:'info',m:'GitHub  : github.com/safwanalsadaf'},
+    {t:'info',m:'Telegram: t.me/safwanalsadaf'},
+    {t:'ok',m:'HackerOne: hackerone.com/safwanalsadaf'},
+  ],
+  clear:()=>'CLEAR',
+};
+function addLine(cls,txt){ const d=document.createElement('div'); d.className='demo-out-line '+cls; d.textContent=txt; demoOutput.appendChild(d); demoOutput.scrollTop=demoOutput.scrollHeight; }
+function runCmd(cmd){
+  const c=cmd.trim().toLowerCase();
+  addLine('cmd','safwan@portfolio:~$ '+c);
+  if(!c){return;}
+  if(cmds[c]){
+    const res=cmds[c]();
+    if(res==='CLEAR'){ demoOutput.innerHTML=''; return; }
+    res.forEach((l,i)=>setTimeout(()=>addLine(l.t||'',l.m),i*55));
+  } else {
+    addLine('err','bash: '+c+': command not found. Type "help" for available commands.');
+  }
+}
+demoInput.addEventListener('keydown',e=>{ if(e.key==='Enter'){ runCmd(demoInput.value); demoInput.value=''; } });
+
+// ═══════ CONTACT FORM ═══════
+function submitForm(){
+  const name = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const service = document.getElementById('cf-service').value;
+  const msg = document.getElementById('cf-msg').value.trim();
+  const status = document.getElementById('cf-status');
+  const btn = document.getElementById('cf-submit');
+  if(!name||!email||!msg){
+    status.className='err';
+    status.textContent='// ERROR: name, email & message are required fields.';
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    status.className='err';
+    status.textContent='// ERROR: invalid email format detected.';
+    return;
+  }
+  // Build Gmail mailto
+  const subject = encodeURIComponent('[Hire Request] ' + (service||'Security Service') + ' — ' + name);
+  const body = encodeURIComponent(
+    'Name: ' + name + '\n' +
+    'Email: ' + email + '\n' +
+    'Service: ' + (service||'Not specified') + '\n\n' +
+    'Message:\n' + msg + '\n\n' +
+    '---\nSent from Safwan Al Sadaf Portfolio'
+  );
+  const gmailUrl = 'https://mail.google.com/mail/?view=cm&to=Safwanalsada17@gmail.com&su=' + subject + '&body=' + body;
+  document.getElementById('cf-btn-text').textContent = '// opening Gmail...';
+  btn.style.opacity = '.6';
+  setTimeout(()=>{
+    window.open(gmailUrl, '_blank');
+    status.className = 'ok';
+    status.textContent = '// SUCCESS: Gmail opened with your message pre-filled. Press Send!';
+    document.getElementById('cf-btn-text').textContent = '// send via Gmail →';
+    btn.style.opacity = '1';
+  }, 600);
+}
+
+// ═══════ INIT ═══════
+function initPage(){ initMatrix(); type(); }
+</script>
+</body>
+</html>
